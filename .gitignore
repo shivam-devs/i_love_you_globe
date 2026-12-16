@@ -1,0 +1,23 @@
+# Video outputs (NEVER push videos to GitHub)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.gif
+
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Caches & logs (keep lightweight cache/*.png textures for Three.js)
+*.npz
+*.npy
+*.log
+.DS_Store
+Thumbs.db
+.env

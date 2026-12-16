@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Love You Globe — 189 Languages in 3D (@shubham_bramhane16)</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="mode-explore">
+  <div id="app-shell">
+    <!-- Top / Main 3D Viewport Window -->
+    <section id="viewport-window" class="mac-panel">
+      <header class="win-titlebar">
+        <div class="traffic-lights">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="win-title">i_love_you_globe — Three.js + Python Atlas</div>
+        <div class="win-host">@shubham_bramhane16</div>
+      </header>
+
+      <div id="canvas-wrap">
+        <canvas id="globe-canvas"></canvas>
+
+        <!-- HUD Counters -->
+        <div class="hud-counters">
+          <div class="metric-block">
+            <span class="metric-label">sentences</span>
+            <div class="metric-value"><span id="cnt-sentences">23,733</span><span class="metric-total"> / 23,733</span></div>
+          </div>
+          <div class="metric-block">
+            <span class="metric-label">languages</span>
+            <div class="metric-value rose"><span id="cnt-languages">189</span><span class="metric-total"> / 189</span></div>
+          </div>
+        </div>
+
+        <!-- Preset & Mode Controls -->
+        <div class="hud-controls">
+          <button class="ctrl-btn active" data-preset="world">Full World</button>
+          <button class="ctrl-btn" data-preset="india">Fly to India</button>
+          <button class="ctrl-btn" data-preset="europe">Fly to Europe</button>
+          <button class="ctrl-btn" data-preset="americas">Fly to Americas</button>
+          <button class="ctrl-btn" id="btn-tour">Auto Cinema Tour</button>
+          <button class="ctrl-btn accent" id="btn-split">Dev Split-Screen Mode</button>
+        </div>
+
+        <!-- Interactive hint -->
+        <div class="hud-hint" id="hud-hint">Drag to rotate · Scroll to zoom · Double-click a continent</div>
+
+        <!-- Climax Quote Overlay -->
+        <div class="quote-overlay" id="quote-overlay">
+          <p>Every country says it differently.</p>
+          <p>Every heart means the same.</p>
+          <span class="quote-pill">Comment "CODE" ♥</span>
+        </div>
+      </div>
+
+      <footer class="win-statusbar">
+        <div class="phase-list">
+          <span class="phase" data-phase="land"><i></i>land</span>
+          <span class="phase" data-phase="words"><i></i>words</span>
+          <span class="phase active" data-phase="fly-in"><i></i>fly-in</span>
+          <span class="phase" data-phase="quote"><i></i>quote</span>
+        </div>
+        <div class="clock-readout" id="clock-readout">interactive</div>
+      </footer>
+    </section>
+
+    <!-- Middle Viral Hook (visible in Dev Split-Screen Mode) -->
+    <div id="pov-hook">
+      <div class="hook-main">pov: i wrote "i love you" 23,733 times...</div>
+      <div class="hook-sub">and it became the world</div>
+    </div>
+
+    <!-- Bottom Live Editor (visible in Dev Split-Screen Mode) -->
+    <section id="editor-window" class="mac-panel">
+      <header class="ed-tabs">
+        <span class="tab active">languages.json</span>
+        <span class="tab">countries.geo.json</span>
+        <span class="tab">globe.js</span>
+      </header>
+      <div id="code-stream"></div>
+      <footer class="ed-statusbar">
+        <span><i class="live-dot"></i> live &nbsp; JSON &nbsp; UTF-8</span>
+        <span id="ed-cursor-pos">Ln 192, Col 48</span>
+      </footer>
+    </section>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
