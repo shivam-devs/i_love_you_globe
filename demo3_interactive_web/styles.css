@@ -7,6 +7,7 @@
 html, body {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   background: #000000;
   color: #f4eefc;
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -39,36 +40,6 @@ html, body {
   height: 100%;
   max-width: 1280px;
 }
-
-.win-titlebar {
-  height: 36px;
-  background: #100e18;
-  border-bottom: 1px solid #1e1c2b;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 14px;
-  font-family: "Consolas", monospace;
-  font-size: 12px;
-  flex-shrink: 0;
-}
-
-.traffic-lights {
-  display: flex;
-  gap: 7px;
-}
-
-.dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-}
-.dot.red { background: #ff5f56; }
-.dot.yellow { background: #ffbd2e; }
-.dot.green { background: #27c93f; }
-
-.win-title { color: #d6cfe4; }
-.win-host { color: #8c82a8; }
 
 #canvas-wrap {
   position: relative;
@@ -235,3 +206,84 @@ html, body {
   box-shadow: 0 0 8px #ff4b72;
 }
 .clock-readout { color: #9c92b8; }
+
+@media (max-width: 600px) {
+  #app-shell {
+    padding: 5px;
+    gap: 0;
+  }
+
+  #viewport-window {
+    border-radius: 10px;
+  }
+
+  .hud-counters {
+    top: 12px;
+    left: 12px;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .metric-label {
+    font-size: 9px;
+  }
+
+  .metric-value {
+    font-size: 17px;
+  }
+
+  .metric-total {
+    font-size: 10px;
+  }
+
+  .hud-controls {
+    top: 62px;
+    left: 8px;
+    right: 8px;
+    max-width: none;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .ctrl-btn {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .hud-hint {
+    right: 8px;
+    bottom: 10px;
+    left: 8px;
+    transform: none;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .quote-overlay {
+    right: 8px;
+    bottom: 42px;
+    left: 8px;
+    transform: none;
+  }
+
+  .quote-overlay p {
+    font-size: 16px;
+  }
+
+  .quote-pill {
+    margin-top: 6px;
+    padding: 5px 13px;
+    font-size: 11px;
+  }
+
+  .win-statusbar {
+    height: 26px;
+    justify-content: flex-end;
+    padding: 0 10px;
+  }
+
+  .phase-list {
+    display: none;
+  }
+}
