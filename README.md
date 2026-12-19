@@ -2,8 +2,6 @@
 
 > **"I Love You"** rendered across **189 languages (23,733 phrases)** on an interactive 3D Earth in Three.js & Python — with HarfBuzz multilingual typography atlases and an India regional fly-in showcase.
 
-**Live globe:** [Open the interactive 3D globe](https://shivam-devs.github.io/i_love_you_globe/)
-
 ![Python](https://img.shields.io/badge/Python-3.15-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-WebGL-000000?style=flat-square&logo=threedotjs&logoColor=white)
 ![Pygame-CE](https://img.shields.io/badge/Pygame--CE-2.5.8-00D4FF?style=flat-square)
@@ -48,9 +46,9 @@ python -m http.server 8765
 ```
 Open `http://127.0.0.1:8765/` in Chrome to drag, zoom, and rotate the 3D globe live. The root page redirects to `demo3_interactive_web/`.
 
-### Deploy to GitHub Pages
+### Deploy to Netlify
 
-Every push to `main` deploys the static globe automatically via the **Deploy globe to GitHub Pages** workflow. The published site is [shivam-devs.github.io/i_love_you_globe](https://shivam-devs.github.io/i_love_you_globe/). The web demo uses Three.js from unpkg and loads its textures and language data from this repository.
+Import this repository in Netlify. The included `netlify.toml` builds and publishes the static globe from `dist/`; no Python runtime, Node dependencies, or environment variables are required. After linking the repository, Netlify automatically deploys pushes to the selected production branch. The web demo loads Three.js from unpkg and its textures and language data from the published site.
 
 ---
 

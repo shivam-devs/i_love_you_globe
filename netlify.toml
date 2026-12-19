@@ -1,0 +1,3 @@
+[build]
+  command = "mkdir -p dist && cp index.html dist/ && cp -R demo3_interactive_web cache dist/ && cp languages.json dist/"
+  publish = "dist"
