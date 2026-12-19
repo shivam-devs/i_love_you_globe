@@ -14,7 +14,7 @@
     }
   </script>
 </head>
-<body class="mode-explore">
+<body>
   <div id="app-shell">
     <!-- Top / Main 3D Viewport Window -->
     <section id="viewport-window" class="mac-panel">
@@ -45,12 +45,9 @@
 
         <!-- Preset & Mode Controls -->
         <div class="hud-controls">
-          <button class="ctrl-btn active" data-preset="world">Full World</button>
+          <button class="ctrl-btn active" data-preset="world">Whole World</button>
           <button class="ctrl-btn" data-preset="india">Fly to India</button>
-          <button class="ctrl-btn" data-preset="europe">Fly to Europe</button>
-          <button class="ctrl-btn" data-preset="americas">Fly to Americas</button>
-          <button class="ctrl-btn" id="btn-tour">Auto Cinema Tour</button>
-          <button class="ctrl-btn accent" id="btn-split">Dev Split-Screen Mode</button>
+          <button class="ctrl-btn" id="btn-tour">Cinematic Mode</button>
         </div>
 
         <!-- Interactive hint -->
@@ -75,25 +72,6 @@
       </footer>
     </section>
 
-    <!-- Middle Viral Hook (visible in Dev Split-Screen Mode) -->
-    <div id="pov-hook">
-      <div class="hook-main">pov: i wrote "i love you" 23,733 times...</div>
-      <div class="hook-sub">and it became the world</div>
-    </div>
-
-    <!-- Bottom Live Editor (visible in Dev Split-Screen Mode) -->
-    <section id="editor-window" class="mac-panel">
-      <header class="ed-tabs">
-        <span class="tab active">languages.json</span>
-        <span class="tab">countries.geo.json</span>
-        <span class="tab">globe.js</span>
-      </header>
-      <div id="code-stream"></div>
-      <footer class="ed-statusbar">
-        <span><i class="live-dot"></i> live &nbsp; JSON &nbsp; UTF-8</span>
-        <span id="ed-cursor-pos">Ln 192, Col 48</span>
-      </footer>
-    </section>
   </div>
 
   <script type="module" src="./app.js"></script>

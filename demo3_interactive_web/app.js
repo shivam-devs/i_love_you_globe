@@ -17,7 +17,7 @@ controls.dampingFactor = 0.055;
 controls.enablePan = false;
 controls.minDistance = 1.18;
 controls.maxDistance = 4.2;
-controls.rotateSpeed = 0.65;
+controls.rotateSpeed = 0.35;
 controls.zoomSpeed = 0.8;
 controls.autoRotate = true;
 controls.autoRotateSpeed = 0.45;
@@ -209,14 +209,11 @@ scene.add(new THREE.Mesh(new THREE.SphereGeometry(1.09, 64, 48), atmoMat));
 const PRESETS = {
   world: { lat: 20, lon: 76, dist: 2.75 },
   india: { lat: 19.5, lon: 77.0, dist: 1.38 },
-  europe: { lat: 47.0, lon: 10.0, dist: 1.40 },
-  americas: { lat: 26.0, lon: -99.0, dist: 1.44 },
 };
 
 let flyAnim = null;
 let autoTour = false;
 let tourTime = 0;
-let languages = [];
 
 function startFlyTo(presetKey) {
   const target = PRESETS[presetKey];
@@ -253,42 +250,6 @@ document.getElementById("btn-tour").addEventListener("click", (e) => {
     document.getElementById("quote-overlay").classList.remove("visible");
   }
 });
-
-document.getElementById("btn-split").addEventListener("click", (e) => {
-  const isSplit = document.body.classList.toggle("mode-split");
-  document.body.classList.toggle("mode-explore", !isSplit);
-  e.currentTarget.classList.toggle("active", isSplit);
-  setTimeout(handleResize, 20);
-});
-
-// Load 189 languages.json for live Dev Split-Screen editor
-fetch("../languages.json")
-  .then((r) => r.json())
-  .then((data) => {
-    languages = data;
-    renderEditorWindow(languages.length);
-  })
-  .catch(() => {});
-
-function renderEditorWindow(activeCount) {
-  const box = document.getElementById("code-stream");
-  if (!box || !languages.length) return;
-  const maxRows = 9;
-  const end = Math.max(1, Math.min(languages.length, activeCount));
-  const start = Math.max(0, end - maxRows + 1);
-  let html = "";
-  for (let i = start; i < end; i++) {
-    const it = languages[i];
-    const isLast = i === end - 1;
-    html += `<div class="code-line"><span class="ln">${String(i + 2).padStart(3, " ")}</span><span class="p">{ "lang": </span><span class="k">"${it.lang}"</span><span class="p">, "n": </span><span class="n">${it.n}</span><span class="p">, "txt": </span><span class="s">"${it.text}"</span><span class="p"> },</span>${isLast ? '<span class="cursor-block"></span>' : ""}</div>`;
-  }
-  if (end === languages.length) {
-    html += `<div class="code-line"><span class="ln">192</span><span class="cm">// 189 languages → 23,733 sentences → one world</span></div>`;
-  }
-  box.innerHTML = html;
-  const posEl = document.getElementById("ed-cursor-pos");
-  if (posEl) posEl.textContent = `Ln ${Math.min(192, end + 1)}, Col 48`;
-}
 
 function handleResize() {
   const wrap = document.getElementById("canvas-wrap");
@@ -343,11 +304,8 @@ function animate() {
         document.querySelectorAll(".phase").forEach((el) => el.classList.toggle("active", el.dataset.phase === a.phase));
         document.getElementById("quote-overlay").classList.toggle("visible", a.phase === "quote");
         document.getElementById("clock-readout").textContent = `00:${String(Math.floor(tourTime)).padStart(2, "0")} / 00:22`;
-        if (languages.length) {
-          const cnt = tourTime < 4.5 ? Math.max(1, Math.floor((tourTime / 4.5) * 189)) : 189;
-          renderEditorWindow(cnt);
-          document.getElementById("cnt-languages").textContent = String(cnt);
-        }
+        const cnt = tourTime < 4.5 ? Math.max(1, Math.floor((tourTime / 4.5) * 189)) : 189;
+        document.getElementById("cnt-languages").textContent = String(cnt);
         break;
       }
     }
